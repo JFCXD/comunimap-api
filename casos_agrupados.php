@@ -59,6 +59,7 @@ try {
                 'direccion' => $grupo['direccion'],
                 'cantidadVecinos' => (int) $grupo['cantidadVecinos'],
                 'cantidadReportes' => (int) $grupo['cantidadReportes'],
+                'idsReportes' => array_values(array_map('intval', $grupo['idsReportes'])),
                 'prioridad' => $grupo['prioridad']
             ];
         }
