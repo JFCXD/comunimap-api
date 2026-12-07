@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Incluimos la conexión
 require_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/edad_usuario.php';
 
 // Leemos el JSON
 $datos = json_decode(file_get_contents('php://input'), true);
@@ -44,6 +45,20 @@ if (
 // Datos
 $idUsuario = (int) $datos['idUsuario'];
 $estado = trim($datos['estado']);
+
+if (strcasecmp($estado, 'Activo') === 0) {
+    $consultaEdad = $conn->prepare('SELECT estado, fechaNacimiento FROM usuarios WHERE idUsuario = ? LIMIT 1');
+$consultaEdad->bind_param('i', $idUsuario);
+$consultaEdad->execute();
+$usuarioEdad = $consultaEdad->get_result()->fetch_assoc();
+$consultaEdad->close();
+    if ($usuarioEdad && strcasecmp($usuarioEdad['estado'], 'Activo') !== 0 && !cmUsuarioMayorDeEdad($usuarioEdad['fechaNacimiento'])) {
+    http_response_code(422);
+    echo json_encode(['success'=>false,'message'=>'Debes tener al menos 18 años cumplidos.'], JSON_UNESCAPED_UNICODE);
+    $conn->close();
+    exit;
+    }
+}
 
 // Actualizamos
 $stmt = $conn->prepare("

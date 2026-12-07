@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Incluimos la conexión
 require_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/edad_usuario.php';
 
 // Leemos los datos enviados
 $datos = json_decode(file_get_contents('php://input'), true);
@@ -58,7 +59,7 @@ $email = trim((string) $datos['email']);
 $telefono = trim((string) $datos['telefono']);
 
 // El apellido conserva su comportamiento anterior. La fecha de nacimiento es
-// obligatoria en los registros nuevos, sin imponer ninguna edad mínima.
+// obligatoria en los registros nuevos, con edad mínima de 18 años.
 $apellido = isset($datos['apellido']) ? trim((string) $datos['apellido']) : null;
 $fechaNacimiento = trim($datos['fechaNacimiento']);
 
@@ -70,6 +71,13 @@ if (($apellido !== null && mb_strlen($apellido) > 150)
     || $fecha > new DateTimeImmutable('today')) {
     http_response_code(422);
     echo json_encode(['success' => false, 'message' => 'Apellido o fecha de nacimiento inválidos'], JSON_UNESCAPED_UNICODE);
+    $conn->close();
+    exit;
+}
+
+if (!cmUsuarioMayorDeEdad($fechaNacimiento)) {
+    http_response_code(422);
+    echo json_encode(['success'=>false,'message'=>'Debes tener al menos 18 años cumplidos.'], JSON_UNESCAPED_UNICODE);
     $conn->close();
     exit;
 }

@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Incluimos la conexión
 require_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/edad_usuario.php';
 
 // Leemos los datos JSON
 $datos = json_decode(file_get_contents('php://input'), true);
@@ -84,6 +85,21 @@ if (($actualizarApellido && $apellido !== null && mb_strlen($apellido) > 150)
 // =====================================================
 // ACTUALIZAR USUARIO
 // =====================================================
+
+if (strcasecmp($estado, 'Activo') === 0) {
+    $consultaEdad = $conn->prepare('SELECT estado, fechaNacimiento FROM usuarios WHERE idUsuario = ? LIMIT 1');
+$consultaEdad->bind_param('i', $idUsuario);
+$consultaEdad->execute();
+$usuarioEdad = $consultaEdad->get_result()->fetch_assoc();
+$consultaEdad->close();
+    if ($usuarioEdad && strcasecmp($usuarioEdad['estado'], 'Activo') !== 0 &&
+        !cmUsuarioMayorDeEdad($actualizarNacimiento ? $fechaNacimiento : $usuarioEdad['fechaNacimiento'])) {
+    http_response_code(422);
+    echo json_encode(['success'=>false,'message'=>'Debes tener al menos 18 años cumplidos.'], JSON_UNESCAPED_UNICODE);
+    $conn->close();
+    exit;
+    }
+}
 
 $sql = "UPDATE usuarios SET nombre = ?, email = ?, telefono = ?, rol = ?, estado = ?";
 $parametros = [$nombre, $email, $telefono, $rol, $estado];
