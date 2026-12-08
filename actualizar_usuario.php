@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Valida y actualiza los campos enviados; conserva los campos omitidos por versiones anteriores y comprueba la edad al aprobar.
 
 // =====================================================
 // API - ACTUALIZAR USUARIO

@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Actualiza el estado de la cuenta y comprueba mayoría de edad cuando se pretende activarla.
 
 // =====================================================
 // API - CAMBIAR ESTADO DE USUARIO

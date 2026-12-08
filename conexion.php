@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Abre la conexión a MySQL con variables de entorno de Railway, sin escribir las credenciales en el código.
 
 $host = getenv('MYSQLHOST');
 $port = getenv('MYSQLPORT');

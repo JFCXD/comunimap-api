@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Recibe credenciales por POST y consulta una cuenta activa; devuelve sus datos y tokenApi en JSON. SHA-1 se conserva por compatibilidad, no como práctica moderna recomendada.
 
 /*
 |--------------------------------------------------------------------------

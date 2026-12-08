@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Biblioteca de tokens firmados: valida firma y vencimiento; las funciones de autorización consultan además el estado y rol de la cuenta.
 
 /*
 |--------------------------------------------------------------------------
@@ -73,6 +74,7 @@ function cmObtenerClaveApi(): string
 // CREAR TOKEN DE ADMINISTRADOR
 // =====================================================
 
+// DEFENSA: Genera un token firmado que identifica al usuario.
 function cmCrearToken(int $idUsuario): string
 {
     if ($idUsuario <= 0) {
@@ -180,6 +182,7 @@ function cmObtenerCabeceraAutorizacion(): string
 // LEER TOKEN EN FORMATO BEARER
 // =====================================================
 
+// DEFENSA: Extrae el token de la cabecera Authorization con el esquema Bearer.
 function cmLeerTokenPeticion(): ?string
 {
     $cabecera = cmObtenerCabeceraAutorizacion();
@@ -215,6 +218,7 @@ function cmLeerTokenPeticion(): ?string
 // VALIDAR FIRMA Y CADUCIDAD
 // =====================================================
 
+// DEFENSA: Comprueba estructura, firma y caducidad del token antes de devolver la identidad.
 function cmValidarToken(?string $token): ?int
 {
     if ($token === null) {
@@ -361,6 +365,7 @@ function cmRechazarAcceso(
 // EXIGIR ADMINISTRADOR ACTIVO
 // =====================================================
 
+// DEFENSA: Valida el token y comprueba el rol Administrador y el estado Activo en MySQL.
 function cmExigirAdministrador(mysqli $conn): int
 {
     $token = cmLeerTokenPeticion();
@@ -433,6 +438,7 @@ function cmExigirAdministrador(mysqli $conn): int
 // =====================================================
 // Reutiliza exactamente los tokens firmados existentes.
 // El servidor obtiene el idUsuario de la firma, nunca del cuerpo enviado.
+// DEFENSA: Valida el token y comprueba que la cuenta siga activa.
 function cmExigirUsuarioActivo(mysqli $conn): int
 {
     $idUsuario = cmValidarToken(cmLeerTokenPeticion());

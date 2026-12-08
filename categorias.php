@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Consulta las categorías que Android utiliza para clasificar incidencias.
 
 // =====================================================
 // API - LISTAR CATEGORÍAS

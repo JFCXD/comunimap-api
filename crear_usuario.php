@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Valida el registro, comprueba la edad mínima de 18 años y el correo único; crea la cuenta inactiva hasta su aprobación.
 
 // =====================================================
 // API - CREAR USUARIO

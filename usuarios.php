@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Consulta los usuarios almacenados en MySQL y devuelve sus datos en JSON.
 
 // =====================================================
 // API - LISTAR USUARIOS
