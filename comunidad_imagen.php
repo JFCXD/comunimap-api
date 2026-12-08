@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Valida al administrador y la imagen; remite el archivo a Laravel, que tiene acceso al volumen persistente de Comunidad.
 /**
  * Subida de imagen Comunidad desde administrador Android.
  * POST multipart/form-data: idPublicacion, imagen

@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Registra los avisos de publicaciones y coordina el envío push evitando duplicados mediante restricciones de la base de datos.
 /**
  * Envío de avisos comunitarios reutilizando dispositivos_fcm y notificaciones.
  * Requiere migración: notificaciones.idPublicacion y unique(idUsuario,idPublicacion).
@@ -7,6 +8,7 @@
  */
 require_once __DIR__ . '/enviar_notificacion_push.php';
 
+// DEFENSA: Genera los avisos internos de una publicación y coordina el envío push.
 function cmNotificarPublicacionComunidad(mysqli $conn, int $idPublicacion): array
 {
     if ($idPublicacion <= 0) {

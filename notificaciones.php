@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Consulta las notificaciones internas del usuario y las devuelve en JSON.
 
 // API - OBTENER NOTIFICACIONES DEL USUARIO
 

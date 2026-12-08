@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Registra o actualiza la asociación entre el token del dispositivo Firebase y el usuario para entregar avisos push.
 
 header('Content-Type: application/json; charset=utf-8');
 

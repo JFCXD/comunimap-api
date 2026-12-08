@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Actualiza el indicador de lectura de una notificación mediante su identificador.
 
 // API - MARCAR NOTIFICACIÓN COMO LEÍDA
 

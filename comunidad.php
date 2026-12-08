@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Consulta las publicaciones y encuestas según el rol del usuario activo; devuelve opciones y votos para el cliente móvil.
 // COMUNIMAP - Consultar muro de Comunidad desde Android.
 // GET /comunidad.php?page=1 (Bearer tokenApi de usuario activo).
 header('Content-Type: application/json; charset=utf-8');

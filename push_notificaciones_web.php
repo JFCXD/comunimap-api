@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Puente interno que recibe identificadores de notificaciones existentes desde Laravel y envía avisos a sus dispositivos.
 /*
  * COMUNIMAP - PUSH DE NOTIFICACIONES ORIGINADAS EN LARAVEL
  *

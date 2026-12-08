@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Biblioteca de autorización y envío de notificaciones a Firebase Cloud Messaging; no guarda las notificaciones internas en MySQL.
 
 /**
  * ============================================================
@@ -25,6 +26,7 @@
 /**
  * Convierte texto a Base64 URL Safe.
  */
+// DEFENSA: Codifica los datos utilizados por el mecanismo de autenticación del servicio.
 function base64UrlEncode(string $datos): string
 {
     return rtrim(
@@ -42,6 +44,7 @@ function base64UrlEncode(string $datos): string
  * Obtiene la configuración de la cuenta de servicio
  * almacenada como Base64 en Railway.
  */
+// DEFENSA: Lee la configuración de la cuenta de servicio desde el entorno.
 function obtenerCuentaServicioFirebase(): array
 {
     $credencialBase64 = getenv('FIREBASE_SERVICE_ACCOUNT_B64');
@@ -81,6 +84,7 @@ function obtenerCuentaServicioFirebase(): array
  * Genera un token temporal OAuth 2.0
  * para poder utilizar Firebase Cloud Messaging.
  */
+// DEFENSA: Obtiene un token temporal de autorización para la API de Firebase.
 function obtenerTokenAccesoFirebase(): string
 {
     $cuentaServicio = obtenerCuentaServicioFirebase();
@@ -207,6 +211,7 @@ function obtenerTokenAccesoFirebase(): string
  * $datos:
  * Información adicional opcional.
  */
+// DEFENSA: Envía el mensaje al dispositivo identificado por su token FCM.
 function enviarNotificacionPush(
     string $tokenDispositivo,
     string $titulo,

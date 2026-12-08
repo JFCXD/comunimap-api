@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Detecta cuando una incidencia alcanza por primera vez cinco vecinos distintos de la misma categoría dentro de cinco metros y genera el aviso administrativo.
 /**
  * Notifica a los administradores cuando un nuevo reporte hace que un
  * caso alcance por primera vez 5 vecinos DISTINTOS en un radio de 5 m,
@@ -9,6 +10,7 @@
  * Se llama después de INSERT en crear_reporte.php.
  */
 
+// DEFENSA: Calcula la distancia geográfica entre dos ubicaciones en metros.
 function distanciaComuniMapMetros(float $lat1, float $lon1, float $lat2, float $lon2): float
 {
     $dLat = deg2rad($lat2 - $lat1);
@@ -18,6 +20,7 @@ function distanciaComuniMapMetros(float $lat1, float $lon1, float $lat2, float $
     return 6371000 * 2 * atan2(sqrt(max(0, min(1, $a))), sqrt(max(0, 1 - $a)));
 }
 
+// DEFENSA: Evalúa el umbral de vecinos distintos y evita repetir el aviso de prioridad alta.
 function notificarPrioridadAlta(
     mysqli $conn,
     int $idReporteNuevo,

@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Puente interno que permite a Laravel solicitar los avisos de una publicación de Comunidad ya guardada.
 // Servicio interno Laravel -> API para notificar publicaciones de Comunidad.
 // Usa el mismo secreto privado que push_notificaciones_web.php.
 header('Content-Type: application/json; charset=utf-8');

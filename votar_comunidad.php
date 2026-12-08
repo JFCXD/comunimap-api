@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Registra el voto del usuario identificado por su token; comprueba la encuesta y la opción dentro de una transacción.
 // COMUNIMAP - Registrar un voto desde Android.
 // POST /votar_comunidad.php | Authorization: Bearer tokenApi
 // JSON: {"idPublicacion": 1, "idOpcion": 2}

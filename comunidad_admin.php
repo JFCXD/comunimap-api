@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Procesa acciones de creación, edición y cambio de estado de publicaciones mediante autorización administrativa y transacciones.
 // ComuniMap - administración de Comunidad exclusivamente para Administrador.
 // POST JSON: accion=crear | editar | estado
 // Siempre usa el tokenApi firmado; jamás confía en un idAutor enviado por Android.
