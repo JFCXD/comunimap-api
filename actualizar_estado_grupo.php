@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Recalcula el caso colectivo en el servidor y actualiza únicamente los integrantes cuyo estado cambia; registra avisos y luego solicita su envío.
 
 /*
 |--------------------------------------------------------------------------

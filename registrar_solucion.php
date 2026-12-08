@@ -1,13 +1,16 @@
 <?php
+// DEFENSA: Recibe datos y archivos multipart desde Android, verifica al administrador y transfiere el cierre a Laravel para reutilizar su almacenamiento y lógica.
 // Registro documentado desde Android. Reutiliza autenticación y almacenamiento existentes.
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
+// DEFENSA: Establece el estado HTTP y devuelve el resultado como JSON.
 function cmRespuestaSolucion(int $codigo, array $datos): void {
     http_response_code($codigo);
     echo json_encode($datos, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
 }
+// DEFENSA: Devuelve una respuesta de error del proceso de cierre.
 function cmErrorSolucion(int $codigo, string $mensaje): void {
     cmRespuestaSolucion($codigo, ['success'=>false,'message'=>$mensaje]);
 }
@@ -18,6 +21,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 require_once __DIR__.'/conexion.php';
 require_once __DIR__.'/autenticacion_api.php';
 
+// DEFENSA: Valida el archivo recibido y prepara su transferencia mediante cURL.
 function cmArchivoSolucion(array $archivo, bool $foto): CURLFile {
     $ruta = $archivo['tmp_name'] ?? '';
     if (($archivo['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK ||

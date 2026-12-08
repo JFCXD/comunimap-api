@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Consulta los reportes y construye la respuesta JSON que consume Android.
 
 // =====================================================
 // API - LISTAR REPORTES

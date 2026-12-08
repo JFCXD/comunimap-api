@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Consulta las soluciones documentadas vinculadas a reportes; la consulta se limita según el rol del usuario autenticado.
 // Consulta de soluciones documentadas existentes. No modifica datos.
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');

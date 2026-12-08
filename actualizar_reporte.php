@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Recibe los datos modificados y actualiza el reporte mediante su identificador.
 
 // =====================================================
 // API - ACTUALIZAR REPORTE

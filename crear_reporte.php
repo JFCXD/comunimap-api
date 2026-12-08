@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Recibe una incidencia, valida las coordenadas y la pertenencia al perímetro de la OTB, registra el reporte y ejecuta los avisos asociados.
 
 // =====================================================
 // API - CREAR REPORTE

@@ -1,8 +1,10 @@
 <?php
+// DEFENSA: Comprueba si un punto está dentro del polígono comunitario GeoJSON; las coordenadas del archivo están en orden longitud, latitud.
 /**
  * Comprueba si una latitud/longitud está dentro del perímetro de la OTB.
  * El archivo GeoJSON usa coordenadas en orden [longitud, latitud].
  */
+// DEFENSA: Valida la coordenada y comprueba su posición respecto al perímetro de la OTB.
 function puntoDentroOTB(float $latitud, float $longitud): bool
 {
     if (!is_finite($latitud) || !is_finite($longitud)

@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Consulta los casos colectivos calculados, separados por prioridad, sin modificar los reportes.
 
 /*
 |--------------------------------------------------------------------------

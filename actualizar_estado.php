@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Cambia el estado de un reporte y registra la notificación interna dentro de una transacción; después del guardado se envía el aviso push.
 
 // =====================================================
 // API - ACTUALIZAR ESTADO DE REPORTE

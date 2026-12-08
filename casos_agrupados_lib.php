@@ -1,4 +1,5 @@
 <?php
+// DEFENSA: Biblioteca que detecta coincidencias entre reportes activos mediante categoría y distancia, conserva los integrantes y calcula prioridades.
 
 /*
 |--------------------------------------------------------------------------
@@ -14,6 +15,7 @@
 |
 */
 
+// DEFENSA: Normaliza el estado para excluir incidencias cerradas.
 function cmEstaSolucionado(?string $estado): bool
 {
     $estado = mb_strtolower(trim($estado ?? ''));
@@ -30,6 +32,7 @@ function cmEstaSolucionado(?string $estado): bool
 | CALCULAR DISTANCIA EN METROS
 |--------------------------------------------------------------------------
 */
+// DEFENSA: Calcula la distancia geográfica en metros mediante Haversine.
 function cmDistanciaMetros(
     float $lat1,
     float $lon1,
@@ -65,6 +68,7 @@ function cmDistanciaMetros(
 | COMPROBAR SI DOS REPORTES COINCIDEN
 |--------------------------------------------------------------------------
 */
+// DEFENSA: Evalúa las condiciones para considerar dos incidencias coincidentes.
 function cmSonCoincidentes(
     array $primero,
     array $segundo
@@ -111,6 +115,7 @@ function cmSonCoincidentes(
 | Devuelve los campos necesarios para agruparlos.
 |
 */
+// DEFENSA: Recupera los reportes utilizados como entrada del algoritmo.
 function cmConsultarReportes(mysqli $conn): array
 {
     $sql = "
@@ -168,6 +173,7 @@ function cmConsultarReportes(mysqli $conn): array
 | - Se elige primero el grupo disponible con más vecinos.
 |
 */
+// DEFENSA: Organiza las coincidencias de reportes activos y conserva los identificadores de sus integrantes.
 function cmAgruparCasos(array $todosReportes): array
 {
     $activos = [];
@@ -300,6 +306,7 @@ function cmAgruparCasos(array $todosReportes): array
 | OBTENER TODOS LOS CASOS ORDENADOS POR PRIORIDAD
 |--------------------------------------------------------------------------
 */
+// DEFENSA: Combina la consulta y el cálculo de casos para producir el resultado.
 function cmObtenerCasosAgrupados(mysqli $conn): array
 {
     $reportes = cmConsultarReportes($conn);
